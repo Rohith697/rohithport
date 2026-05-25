@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Rohith's Professional Portfolio - Full Stack Web Developer"
+    />
+    <title>Rohith | Full Stack Developer</title>
+
+    <!-- Google Fonts: Google Sans (Product Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background Elements for Glassmorphism -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- Navigation -->
+    <header class="glass-nav">
+      <div class="nav-container">
+        <div class="logo">Rohith<span class="highlight">.</span></div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#hero" class="hover-gradient">Home</a></li>
+            <li><a href="#projects" class="hover-gradient">Projects</a></li>
+            <li><a href="#skills" class="hover-gradient">Skills</a></li>
+            <li><a href="#contact" class="hover-gradient">Contact</a></li>
+            <li>
+              <a href="./rohith1 (1).pdf" target="_blank" class="btn-download"
+                >Resume</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="hero" class="hero-section">
+        <div class="hero-content">
+          <!-- AI Avatar on Left -->
+          <div class="hero-avatar glass-card">
+            <img
+              src="https://media.licdn.com/dms/image/v2/D5603AQEscQ1ifDtswQ/profile-displayphoto-crop_800_800/B56ZzdFJsqKAAI-/0/1773235643629?e=1781136000&v=beta&t=mAUw6yF-8QT5PNM0Ye7ShqWuNXQQ5NrQrBs8yY75Lcw"
+              alt="Rohith Profile Picture"
+              id="userAvatar"
+            />
+          </div>
+
+          <!-- Code Editor on Right -->
+          <div class="hero-editor glass-card">
+            <div class="editor-header">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <div class="editor-title">developer.js</div>
+            </div>
+            <div class="editor-body">
+              <pre><code class="typing-effect">
+const developer = {
+    name: 'Rohith',
+    role: 'Full Stack Web Developer',
+    location: 'Bangalore, India',
+    internship: 'Tap Academy',
+    passion: 'Building scalable web apps',
+    sayHi: function() {
+        return "Welcome to my portfolio!";
+    }
+};
+console.log(developer.sayHi());
+                        </code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="section-padding">
+        <h2 class="section-title">
+          Featured <span class="highlight">Projects</span>
+        </h2>
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <div class="project-card glass-card">
+            <img
+              src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=60"
+              alt="Food Delivery App"
+            />
+            <div class="project-info">
+              <h3>Food Delivery App</h3>
+              <p>
+                A full-stack application connecting users with local
+                restaurants. Features real-time tracking and seamless payments.
+              </p>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="project-card glass-card">
+            <img
+              src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=500&auto=format&fit=crop&q=60"
+              alt="Netflix Clone"
+            />
+            <div class="project-info">
+              <h3>Netflix Clone</h3>
+              <p>
+                A responsive movie streaming UI clone using React. Implements
+                modern design patterns and movie database APIs.
+              </p>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="project-card glass-card">
+            <img
+              src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=500&auto=format&fit=crop&q=60"
+              alt="E-Commerce App"
+            />
+            <div class="project-info">
+              <h3>E-Commerce Web App</h3>
+              <p>
+                Built with Spring and Spring Boot. Includes secure user
+                authentication, product management, and shopping cart logic.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="section-padding">
+        <h2 class="section-title">
+          Technical <span class="highlight">Skills</span>
+        </h2>
+
+        <div class="skills-container">
+          <!-- Frontend -->
+          <div class="skill-category glass-card">
+            <h3>Frontend</h3>
+            <div class="skill-icons">
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                  alt="HTML"
+                /><span>HTML</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"
+                  alt="CSS"
+                /><span>CSS</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                  alt="JS"
+                /><span>JavaScript</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                  alt="React"
+                /><span>React</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend / Languages -->
+          <div class="skill-category glass-card">
+            <h3>Languages</h3>
+            <div class="skill-icons">
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                  alt="Java"
+                /><span>Java</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                  alt="Python"
+                /><span>Python</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
+                  alt="C"
+                /><span>C</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frameworks -->
+          <div class="skill-category glass-card">
+            <h3>Frameworks</h3>
+            <div class="skill-icons">
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"
+                  alt="Spring"
+                /><span>Spring</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"
+                  alt="Spring Boot"
+                /><span>Spring Boot</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skill-category glass-card">
+            <h3>Databases</h3>
+            <div class="skill-icons">
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                  alt="MySQL"
+                /><span>MySQL</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+                  alt="PostgreSQL"
+                /><span>PostgreSQL</span>
+              </div>
+              <div class="skill">
+                <img
+                  src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg"
+                  alt="Oracle"
+                /><span>Oracle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section-padding">
+        <h2 class="section-title">
+          Get In <span class="highlight">Touch</span>
+        </h2>
+
+        <div class="contact-wrapper">
+          <div class="contact-form-container glass-card">
+            <form class="gradient-form">
+              <div class="input-group">
+                <label for="name">Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Enter your name"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="mobile">Mobile Number</label>
+                <input
+                  type="tel"
+                  id="mobile"
+                  placeholder="Enter your mobile number"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="email">Email ID</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+              <button type="submit" class="gradient-btn">Send Message</button>
+            </form>
+          </div>
+
+          <!-- Interactive Emoji/Avatar -->
+          <div class="contact-visual">
+            <div class="floating-emoji">👋</div>
+            <div class="contact-info">
+              <p>Let's build something amazing together!</p>
+              <p>
+                <a href="mailto:rohithreka8833@gmail.com"
+                  >rohithreka8833@gmail.com</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+      <div class="footer-content">
+        <p>&copy; 2026 Rohith. Full Stack Web Developer.</p>
+        <div class="social-links">
+          <a href="https://github.com/Rohith697" target="_blank"
+            ><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+              alt="GitHub"
+              class="invert-icon"
+          /></a>
+          <a
+            href="https://www.linkedin.com/in/rohithfullstack07/"
+            target="_blank"
+            ><img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg"
+              alt="LinkedIn"
+          /></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

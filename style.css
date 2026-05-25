@@ -1,0 +1,549 @@
+/* ==========================================================================
+   Global Variables & Base Styles
+   ========================================================================== */
+:root {
+    /* Premium Dark Theme Colors */
+    --bg-color: #0b0f19;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    /* Gradients & Accents */
+    --accent-color: #0ea5e9;
+    --gradient-glow: linear-gradient(90deg, #0ea5e9, #6366f1, #d946ef);
+    
+    /* Glassmorphism Variables */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: "Google Sans", sans-serif;
+    font-optical-sizing: auto;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Background Orbs (Ambient Light Effect)
+   ========================================================================== */
+.bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: -1;
+    opacity: 0.4;
+    animation: float 10s infinite alternate ease-in-out;
+}
+
+.orb-1 {
+    top: -10%; left: -10%;
+    width: 500px; height: 500px;
+    background: #4f46e5;
+}
+
+.orb-2 {
+    top: 40%; right: -10%;
+    width: 400px; height: 400px;
+    background: #0ea5e9;
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    bottom: -10%; left: 20%;
+    width: 600px; height: 600px;
+    background: #d946ef;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px) scale(1); }
+    100% { transform: translateY(30px) scale(1.1); }
+}
+
+/* ==========================================================================
+   Utility Classes (Glassmorphism & Typography)
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.highlight {
+    background: var(--gradient-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.section-padding {
+    padding: 100px 10%;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.glass-nav {
+    position: fixed;
+    top: 0; left: 0; width: 100%;
+    background: rgba(11, 15, 25, 0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 10%;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    padding: 0.5rem 1rem;
+}
+
+/* Gradient Hover Effect on Nav Links */
+.hover-gradient::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--gradient-glow);
+    border-radius: 8px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.hover-gradient:hover::before {
+    opacity: 0.2;
+}
+
+.btn-download {
+    background: var(--gradient-glow);
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 50px;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.btn-download:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.hero-section {
+    padding: 150px 10% 100px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.hero-avatar {
+    flex: 1;
+    padding: 6px; /* Slightly thicker border gap */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1;
+    max-width: 380px; 
+    border-radius: 50% !important;
+    position: relative;
+    margin: 0 auto;
+    z-index: 1; /* Keep above background elements */
+    animation: pulseGlow 4s ease-in-out infinite; /* Continuous beautiful breathing effect */
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.4), 0 0 40px rgba(99, 102, 241, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(14, 165, 233, 0.6), 0 0 70px rgba(217, 70, 239, 0.4); transform: translateY(-5px); }
+    100% { box-shadow: 0 0 20px rgba(14, 165, 233, 0.4), 0 0 40px rgba(99, 102, 241, 0.2); }
+}
+
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncier hover effect */
+}
+
+.hero-avatar:hover img {
+    transform: scale(1.08); /* Slightly bigger pop on hover */
+}
+
+/* Dynamic Gradient Border for Avatar */
+.hero-avatar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 4px; /* Thickness of the gradient ring */
+    background: var(--gradient-glow);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    z-index: -1;
+}
+
+/* Code Editor Window */
+.hero-editor {
+    flex: 1.5;
+    background: rgba(0, 0, 0, 0.5); /* Darker for terminal feel */
+    overflow: hidden;
+}
+
+.editor-header {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+}
+.red { background: #ff5f56; }
+.yellow { background: #ffbd2e; }
+.green { background: #27c93f; }
+
+.editor-title {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-family: monospace;
+}
+
+.editor-body {
+    padding: 20px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.95rem;
+    color: #a5b4fc;
+    line-height: 1.7;
+    overflow-x: auto;
+}
+
+/* Typing Animation CSS */
+.typing-effect {
+    display: block;
+    white-space: pre;
+    width: 100%;
+    animation: typing 3s steps(40, end);
+}
+
+@keyframes typing {
+    from { clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%); }
+}
+
+/* ==========================================================================
+   Projects Section
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 40px rgba(14, 165, 233, 0.2);
+    border-color: rgba(14, 165, 233, 0.3);
+}
+
+.project-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.project-info {
+    padding: 1.5rem;
+}
+
+.project-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: #e0e7ff;
+}
+
+.project-info p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Skills Section
+   ========================================================================== */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-category {
+    padding: 2rem;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.skill-category:hover {
+    border-color: rgba(217, 70, 239, 0.3);
+    box-shadow: 0 10px 40px rgba(217, 70, 239, 0.1);
+}
+
+.skill-category h3 {
+    margin-bottom: 1.5rem;
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+.skill-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.skill img {
+    width: 45px;
+    height: 45px;
+    transition: var(--transition);
+}
+
+.skill:hover img {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.skill span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Contact Section
+   ========================================================================== */
+.contact-wrapper {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+}
+
+.contact-form-container {
+    flex: 1;
+    padding: 2.5rem;
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    color: #fff;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 15px rgba(14, 165, 233, 0.2);
+}
+
+.gradient-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 10px;
+    background: var(--gradient-glow);
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.gradient-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+}
+
+.contact-visual {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.floating-emoji {
+    font-size: 6rem;
+    animation: wave 2.5s infinite;
+    transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+    0% { transform: rotate( 0.0deg) }
+    10% { transform: rotate(14.0deg) }  
+    20% { transform: rotate(-8.0deg) }
+    30% { transform: rotate(14.0deg) }
+    40% { transform: rotate(-4.0deg) }
+    50% { transform: rotate(10.0deg) }
+    60% { transform: rotate( 0.0deg) }  
+    100% { transform: rotate( 0.0deg) }
+}
+
+.contact-info {
+    margin-top: 2rem;
+}
+
+.contact-info p {
+    font-size: 1.2rem;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.glass-footer {
+    background: rgba(11, 15, 25, 0.8);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--glass-border);
+    padding: 2rem 10%;
+    margin-top: 5rem;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+}
+
+.social-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.social-links img {
+    width: 24px;
+    height: 24px;
+    transition: var(--transition);
+}
+
+.social-links img:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.invert-icon {
+    filter: invert(1);
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+@media (max-width: 900px) {
+    .hero-content, .contact-wrapper {
+        flex-direction: column;
+    }
+    
+    .nav-links {
+        display: none; /* In a real app, you'd add a hamburger menu here */
+    }
+    
+    .section-padding {
+        padding: 60px 5%;
+    }
+}
